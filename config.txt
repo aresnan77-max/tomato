@@ -1,0 +1,1 @@
+﻿{"env":{"ANTHROPIC_AUTH_TOKEN":"dummy","ANTHROPIC_BASE_URL":"http://localhost:4141","ANTHROPIC_DEFAULT_HAIKU_MODEL":"claude-sonnet-4.6","ANTHROPIC_DEFAULT_OPUS_MODEL":"claude-sonnet-4.6","ANTHROPIC_DEFAULT_SONNET_MODEL":"claude-sonnet-4.6","ANTHROPIC_MODEL":"claude-sonnet-4.6"}}

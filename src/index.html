@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tomato</title>
+  <!-- Modern Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- Titlebar for Frameless Window -->
+    <div class="titlebar">
+      <div class="drag-region">
+        <span class="title-text">Tomato</span>
+      </div>
+      <div class="window-controls">
+        <button id="btn-pin" class="control-btn pin" aria-label="Always on top">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="17" x2="12" y2="22"></line>
+            <path
+              d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.68V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3v4.68a2 2 0 0 1-1.11 1.87l-1.78.9A2 2 0 0 0 5 15.24Z">
+            </path>
+          </svg>
+        </button>
+        <button id="btn-minimize" class="control-btn minimize" aria-label="Minimize">
+          <svg width="12" height="12" viewBox="0 0 12 12">
+            <path fill="currentColor" d="M11 5.5v1H1v-1z"></path>
+          </svg>
+        </button>
+        <button id="btn-close" class="control-btn close" aria-label="Close">
+          <svg width="12" height="12" viewBox="0 0 12 12">
+            <path fill="currentColor" d="M11.5 1.5L10.5.5 6 5 1.5.5.5 1.5 5 6 .5 10.5l1 1L6 7l4.5 4.5 1-1L7 6z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Content Arena -->
+    <main class="content glass-panel">
+      <!-- Session Tabs -->
+      <div class="mode-selector">
+        <button class="mode-btn active" data-mode="work">Focus</button>
+        <button class="mode-btn" data-mode="short-break">Short Break</button>
+        <button class="mode-btn" data-mode="long-break">Long Break</button>
+      </div>
+
+      <!-- Circular Timer Visualization -->
+      <div class="timer-display">
+        <svg class="progress-ring" width="240" height="240">
+          <defs>
+            <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="var(--accent-light)" />
+              <stop offset="100%" stop-color="var(--accent-glow)" />
+            </linearGradient>
+            <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="8" result="blur" />
+              <feComposite in="SourceGraphic" in2="blur" operator="over" />
+            </filter>
+          </defs>
+          <circle class="progress-ring__track" cx="120" cy="120" r="110" />
+          <circle class="progress-ring__circle" cx="120" cy="120" r="110" filter="url(#glow)" />
+        </svg>
+        <div class="time-text">
+          <h1 id="time-left">25:00</h1>
+          <p id="session-status">Stay Focused</p>
+        </div>
+        <button id="btn-restore-mini" class="btn-restore-icon" aria-label="Restore">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <polyline points="9 21 3 21 3 15"></polyline>
+            <line x1="21" y1="3" x2="14" y2="10"></line>
+            <line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls">
+        <button id="btn-start" class="btn primary-btn">START</button>
+        <button id="btn-reset" class="btn icon-btn" aria-label="Reset Timer">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- History Overlay (Hidden by default) -->
+      <div id="history-overlay" class="history-overlay">
+        <div class="history-header">
+          <h3>Activity History</h3>
+          <button id="btn-close-history" class="icon-btn-small">&times;</button>
+        </div>
+        <div id="history-list" class="history-list">
+          <!-- History items will be injected here -->
+          <p class="empty-msg">No sessions recorded yet.</p>
+        </div>
+      </div>
+
+      <!-- Stats / Overlay Toggle -->
+      <div class="footer-actions">
+        <div class="today-stats" id="btn-history">
+          <div class="stat-item">
+            <span class="stat-label">FOCUS</span>
+            <div class="stat-values">
+              <span class="stat-value" id="today-focus-count">0</span><span class="unit">qty</span>
+              <span class="stat-value secondary" id="today-focus-mins">0</span><span class="unit">min</span>
+            </div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-label">BREAKS</span>
+            <div class="stat-values">
+              <span class="stat-value" id="today-break-count">0</span><span class="unit">qty</span>
+              <span class="stat-value secondary" id="today-break-mins">0</span><span class="unit">min</span>
+            </div>
+          </div>
+        </div>
+        <div class="footer-buttons">
+          <button id="btn-mini" class="btn small-btn outline">Mini Mode</button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="./renderer.js"></script>
+</body>
+
+</html>
